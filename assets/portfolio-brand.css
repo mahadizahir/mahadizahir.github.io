@@ -1,0 +1,16 @@
+.portfolio-brand {
+  color: #a7f3d0;
+  font: 700 19px/1.25 "JetBrains Mono", monospace;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+.portfolio-brand .brand-cursor {
+  color: inherit;
+  animation: portfolio-cursor-blink 1s steps(2, start) infinite;
+}
+@keyframes portfolio-cursor-blink {
+  to { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-brand .brand-cursor { animation: none; }
+}

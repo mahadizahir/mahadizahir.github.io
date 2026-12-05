@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0D1117">
+<meta name="description" content="Final Year Project research showcase by Mohamad Mahadi Shaaban on AI adoption and governance in Malaysian financial institutions.">
+<title>AI Adoption & Governance Research | Mahadi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0D1117;--surface:#161B22;--surface2:#101820;--text:#E6EDF3;--muted:#9CA3AF;--green:#10B981;--line:rgba(148,163,184,.16);--teal:#2dd4bf}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}.mono{font-family:"JetBrains Mono",monospace}.wrap{width:min(1160px,calc(100% - 40px));margin:auto;position:relative}
+nav{position:sticky;top:0;z-index:10;background:rgba(13,17,23,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-inner{height:66px;display:flex;align-items:center;justify-content:space-between}.brand{font:600 14px "JetBrains Mono",monospace;color:#d1fae5}.brand span{color:var(--green)}.back{font-size:13px;color:#cbd5e1;border:1px solid var(--line);border-radius:9px;padding:9px 13px;transition:.2s}.back:hover{border-color:var(--green);color:#6ee7b7}
+main{padding:34px 0 80px}.eyebrow{font:500 11px "JetBrains Mono",monospace;letter-spacing:.12em;color:#6ee7b7;text-transform:uppercase;margin:0 0 12px}
+h1{font-size:clamp(30px,4.5vw,52px);line-height:1.1;letter-spacing:-.045em;margin:0;max-width:940px}.gradient{background:linear-gradient(100deg,#34d399,#2dd4bf,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:900px;color:#aab4c0;font-size:15px;line-height:1.9;margin:18px 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 34px}.pill{border:1px solid rgba(16,185,129,.22);background:rgba(16,185,129,.08);color:#a7f3d0;padding:7px 11px;border-radius:8px;font:10px "JetBrains Mono",monospace}
+.event-hero{position:relative;isolation:isolate;overflow:hidden;min-height:470px;margin:0 0 46px;border:1px solid var(--line);border-radius:22px;background:#080d12;box-shadow:0 24px 80px rgba(0,0,0,.32)}
+.event-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 43%;z-index:-2}
+.event-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,10,15,.94) 0%,rgba(5,10,15,.79) 43%,rgba(5,10,15,.24) 100%),linear-gradient(0deg,rgba(5,10,15,.82),transparent 58%)}
+.event-content{max-width:720px;min-height:470px;padding:48px;display:flex;flex-direction:column;justify-content:flex-end}
+.event-kicker{display:inline-flex;align-items:center;gap:9px;width:max-content;max-width:100%;padding:8px 12px;border:1px solid rgba(52,211,153,.32);border-radius:999px;background:rgba(6,22,19,.65);color:#a7f3d0;font:10px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
+.event-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 12px rgba(52,211,153,.8)}
+.event-title{max-width:680px;font-size:clamp(28px,4.2vw,48px);line-height:1.08;letter-spacing:-.045em;font-weight:800;margin:0 0 16px}
+.event-copy{max-width:690px;color:#d0d8e1;font-size:14px;line-height:1.9;margin:0}
+.event-foot{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.event-tag{padding:7px 10px;border:1px solid rgba(226,232,240,.18);border-radius:8px;background:rgba(15,23,32,.6);color:#dce5ed;font:10px "JetBrains Mono",monospace}
+.section{margin:62px 0}.section-head{margin-bottom:22px}.section-head p{margin:0 0 8px;color:#6ee7b7;font:11px "JetBrains Mono",monospace;letter-spacing:.1em}.section-head h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.035em;margin:0}.section-intro{max-width:880px;color:#aab4c0;font-size:14px;line-height:1.85;margin:10px 0 0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:linear-gradient(145deg,rgba(22,27,34,.98),rgba(16,24,32,.98));border:1px solid var(--line);border-radius:16px;padding:22px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(16,185,129,.08);border-radius:50%;right:-95px;top:-105px;pointer-events:none}
+.num{font:11px "JetBrains Mono",monospace;color:#34d399;letter-spacing:.08em}.card h3{font-size:16px;line-height:1.4;margin:12px 0 9px}.card p{font-size:13px;color:#aab4c0;line-height:1.85;margin:0}.card .small-label{display:block;color:#6ee7b7;font:10px "JetBrains Mono",monospace;letter-spacing:.08em;margin-top:14px}
+.objective-card{min-height:245px}.scope-card{min-height:250px}
+.dimension-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.dimension{padding:18px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;min-height:215px;position:relative;overflow:hidden}.dimension:after{content:"";position:absolute;right:-38px;top:-42px;width:100px;height:100px;border:1px solid rgba(45,212,191,.13);border-radius:50%}.dimension .n{font:10px "JetBrains Mono",monospace;color:#34d399}.dimension h3{font-size:14px;margin:13px 0 8px}.dimension p{font-size:12px;line-height:1.75;color:#9ca3af;margin:0}
+.figure-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;overflow:hidden}.figure-card a{display:block;border-radius:10px;overflow:hidden;background:#f7f8fa}.figure-card img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;transition:transform .35s}.figure-card a:hover img{transform:scale(1.015)}.figure-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 2px 0}.figure-caption strong{font-size:12px}.figure-caption span{font:9px "JetBrains Mono",monospace;color:#718096;text-transform:uppercase;white-space:nowrap}
+.framework-image img{max-height:320px}.portrait-figure img{max-width:540px;margin:auto}.flow-figure img{max-height:680px;max-width:520px;margin:auto}
+.explain{background:rgba(16,185,129,.055);border:1px solid rgba(16,185,129,.16);border-radius:14px;padding:20px;color:#b8c4ce;font-size:13px;line-height:1.85}
+.statline{border-top:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:14px;font-size:12px}.statline span:first-child{color:#8793a2}.statline strong{font-weight:600;color:#dce5ed;text-align:right}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.step{display:flex;gap:12px;padding:14px;border:1px solid var(--line);background:rgba(22,27,34,.7);border-radius:12px}.step b{font:11px "JetBrains Mono",monospace;color:#34d399;flex:0 0 24px}.step span{font-size:12px;color:#c4ced8;line-height:1.65}
+.question-sections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.q-section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px}.q-section b{display:block;font:11px "JetBrains Mono",monospace;color:#34d399;margin-bottom:7px}.q-section span{font-size:12px;color:#cbd5e1}
+.likert{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.likert span{padding:8px 10px;border-radius:8px;border:1px solid rgba(16,185,129,.18);background:rgba(16,185,129,.06);font-size:11px;color:#a7f3d0}
+.analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.analysis-card{padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.analysis-card h3{font-size:14px;margin:0 0 8px}.analysis-card p{font-size:12px;color:#aab4c0;line-height:1.8;margin:0}.formula{margin-top:12px;padding:12px;border-radius:9px;background:#0b1118;border:1px solid var(--line);font:12px "JetBrains Mono",monospace;color:#a7f3d0;overflow-wrap:anywhere}
+.callout{border-left:2px solid var(--green);background:rgba(16,185,129,.06);padding:17px 19px;color:#aab4c0;border-radius:0 10px 10px 0;font-size:13px;line-height:1.85}
+.timeline-note{font-size:12px;color:#8492a2;margin:10px 2px 0;line-height:1.75}
+footer{border-top:1px solid var(--line);padding:25px 0;color:#647181;font:10px "JetBrains Mono",monospace;display:flex;justify-content:space-between;gap:15px}
+@media(max-width:980px){.dimension-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.question-sections{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.grid3,.grid2,.analysis-grid{grid-template-columns:1fr}.dimension-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.question-sections{grid-template-columns:repeat(2,minmax(0,1fr))}.poster-layout{grid-template-columns:1fr}.event-hero{min-height:570px}.event-hero>img{object-position:58% center}.event-hero:after{background:linear-gradient(0deg,rgba(5,10,15,.97) 0%,rgba(5,10,15,.76) 55%,rgba(5,10,15,.12) 100%)}.event-content{min-height:570px;padding:28px 22px}.event-copy{font-size:13px}.steps{grid-template-columns:1fr}}
+@media(max-width:520px){.wrap{width:min(100% - 28px,1160px)}main{padding:22px 0 60px}.dimension-grid{grid-template-columns:1fr}.question-sections{grid-template-columns:1fr 1fr}.card{padding:19px}.nav-inner{height:60px}.figure-caption{align-items:flex-start;flex-direction:column;gap:3px}footer{flex-direction:column}}
+
+.brand{color:#a7f3d0!important;letter-spacing:-.03em}
+.brand .brand-cursor{color:#a7f3d0!important;animation:mahadiCursorBlink 1s steps(2,start) infinite}
+@keyframes mahadiCursorBlink{to{visibility:hidden}}
+</style>
+  <link rel="stylesheet" href="./assets/portfolio-brand.css">
+<link rel="stylesheet" href="./assets/portfolio-background.css">
+<script defer src="./assets/portfolio-reveal.js"></script>
+</head>
+<body class="portfolio-animated">
+<div class="portfolio-background" aria-hidden="true"></div>
+<nav><div class="wrap nav-inner"><a class="portfolio-brand" href="./index.html">&lt;mahadi<span class="brand-cursor">_</span>&gt;</a><a class="back" href="./index.html">← Back to portfolio</a></div></nav>
+<main class="wrap">
+  <section class="event-hero" aria-label="Final Year Project open booth presentation at Techno Connect 2026">
+    <img src="./assets/fyp-open-booth-banner.jpg" alt="Mohamad Mahadi presenting his AI governance research at an open exhibition booth">
+    <div class="event-content">
+      <span class="event-kicker">TECHNO CONNECT 2026 · OPEN-BOOTH SHOWCASE</span>
+      <h2 class="event-title">Research on display. Ideas under the spotlight.</h2>
+      <p class="event-copy">At Techno Connect 2026, I presented my Final Year Project at an open exhibition booth, introducing the study and discussing its key ideas with visitors. My research presentation and visual materials were evaluated by two academic assessors, including a Master's-qualified assessor and a PhD holder. The experience gave me an opportunity to explain the research clearly, respond to academic feedback, and communicate why responsible AI adoption and governance matter in Malaysia's financial sector.</p>
+      <div class="event-foot"><span class="event-tag">LIVE PRESENTATION</span><span class="event-tag">RESEARCH</span><span class="event-tag">ACADEMIC EVALUATION</span></div>
+    </div>
+  </section>
+
+  <p class="eyebrow">FINAL YEAR PROJECT · RESEARCH SHOWCASE</p>
+  <h1>Empirical Study on Adoption and Governance of <span class="gradient">AI Policies</span> in Malaysian Financial Institutions</h1>
+  <p class="lead">This quantitative study examines how AI is being adopted by Malaysian financial institutions and how well AI governance guidelines are understood and implemented in organisational practice. It brings together AI adoption and responsible governance, with particular attention to the gap between regulatory expectations and what organisations put into practice.</p>
+  <div class="meta"><span class="pill">AI ADOPTION</span><span class="pill">AI GOVERNANCE</span><span class="pill">QUANTITATIVE RESEARCH</span></div>
+
+  <section class="section" id="objectives">
+    <div class="section-head"><p>01 / RESEARCH OBJECTIVES</p><h2>Three questions guiding the study</h2><p class="section-intro">The research is structured around three connected objectives: measuring AI adoption, assessing governance awareness and implementation, and identifying the difference between guidelines and organisational practice.</p></div>
+    <div class="grid3">
+      <article class="card objective-card"><span class="num">OBJECTIVE 01</span><h3>Examine the current level of AI adoption</h3><p>This objective looks at how far AI technologies are being used across Malaysian financial institutions. It considers whether organisations have adopted AI, the types of AI solutions in use, and how deeply these technologies are integrated into operational activities such as customer service, risk management, fraud detection, decision-making and process improvement.</p><span class="small-label">QUESTIONNAIRE · SECTION B</span></article>
+      <article class="card objective-card"><span class="num">OBJECTIVE 02</span><h3>Assess awareness and implementation of AI governance guidelines</h3><p>This objective evaluates how familiar financial-sector professionals are with governance guidance from AIGE, Bank Negara Malaysia (BNM) and Securities Commission Malaysia (SC). It also examines whether the five selected governance dimensions are reflected in organisational policies, responsibilities, controls and day-to-day practices.</p><span class="small-label">QUESTIONNAIRE · SECTIONS C–H</span></article>
+      <article class="card objective-card"><span class="num">OBJECTIVE 03</span><h3>Identify the gap between guidelines and actual implementation</h3><p>This objective compares respondents' awareness of AI governance principles with the extent to which those principles are implemented in their organisations. The comparison is intended to reveal areas where guidance may be understood but not yet fully translated into practice, providing a basis for targeted recommendations.</p><span class="small-label">ANALYSIS · GOVERNANCE GAP</span></article>
+    </div>
+  </section>
+
+  <section class="section" id="scope">
+    <div class="section-head"><p>02 / SCOPE & SIGNIFICANCE</p><h2>Who and what the study focuses on</h2><p class="section-intro">The study is centred on organisational AI adoption and governance in Malaysia's financial sector. It does not assess the technical design of individual AI models.</p></div>
+    <div class="grid2">
+      <article class="card scope-card"><span class="num">RESEARCH SCOPE</span><h3>Financial institutions and relevant professionals</h3><p>The proposal identifies commercial banks, Islamic banks, fintech companies, insurance and takaful operators, and capital-market-related institutions as relevant organisational settings. Target respondents are professionals whose work may connect to AI adoption, digital transformation, technology risk, compliance, data management, governance or management.</p><div class="statline"><span>Geographical focus</span><strong>Malaysia</strong></div><div class="statline"><span>Unit of analysis</span><strong>Organisational practices</strong></div><div class="statline"><span>Study boundary</span><strong>Five AI governance dimensions</strong></div></article>
+      <article class="card scope-card"><span class="num">WHY THE STUDY MATTERS</span><h3>Academic, organisational and policy value</h3><p><strong>Academic contribution:</strong> connects two research areas often discussed separately: AI adoption and AI governance implementation, adding empirical evidence in the Malaysian financial-sector context.</p><p style="margin-top:10px"><strong>Practical contribution:</strong> can help banks and fintech organisations recognise where governance awareness and implementation need strengthening.</p><p style="margin-top:10px"><strong>Policy relevance:</strong> may provide useful insight for BNM, SC Malaysia and MOSTI when considering how governance frameworks work in organisational settings.</p></article>
+    </div>
+    <div class="callout" style="margin-top:14px">The proposal notes that the study is limited to selected respondents in Malaysia and that its findings may not be generalisable to the entire population of financial institutions. Its focus is organisational governance, rather than technical-level AI system development.</div>
+  </section>
+
+  <section class="section" id="dimensions">
+    <div class="section-head"><p>03 / AI GOVERNANCE DIMENSIONS</p><h2>Five dimensions translated into practice</h2><p class="section-intro">These dimensions are drawn from the governance references discussed in the proposal. Together, they provide measurable areas for examining awareness and implementation.</p></div>
+    <div class="dimension-grid">
+      <article class="dimension"><span class="n">01 · RESPONSIBILITY</span><h3>Accountability</h3><p>Clear responsibility for AI-related decisions and outcomes. The proposal highlights assigned roles, policy documentation, approval processes, audit trails and ongoing monitoring.</p></article>
+      <article class="dimension"><span class="n">02 · EXPLAINABILITY</span><h3>Transparency</h3><p>The ability to explain how AI systems operate and how outputs are produced. This includes documentation, model explanations, human review and communication of limitations.</p></article>
+      <article class="dimension"><span class="n">03 · NON-DISCRIMINATION</span><h3>Fairness</h3><p>Preventing biased or discriminatory AI outcomes. Practical considerations include bias testing, suitable datasets, and reviewing whether different customer groups are treated fairly.</p></article>
+      <article class="dimension"><span class="n">04 · CONTROL</span><h3>Risk Management</h3><p>Identifying, assessing, monitoring and controlling AI-related risks, including model, operational, cybersecurity, data and systemic risks.</p></article>
+      <article class="dimension"><span class="n">05 · DATA RESPONSIBILITY</span><h3>Data Governance</h3><p>Responsible management, protection, quality and use of data through data checks, privacy controls, access restrictions and appropriate data handling.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="framework">
+    <div class="section-head"><p>04 / CONCEPTUAL FRAMEWORK</p><h2>How the research connects the key elements</h2><p class="section-intro">The framework starts with three governance references, extracts five dimensions, and evaluates awareness and implementation before identifying the governance gap and developing recommendations.</p></div>
+    <div class="grid2">
+      <figure class="figure-card flow-figure"><a href="./assets/figure-3-1-conceptual-framework.png" target="_blank" rel="noopener"><img src="./assets/figure-3-1-conceptual-framework.png" alt="Figure 3.1 Conceptual Framework of the Study from the original FYP proposal"></a><figcaption class="figure-caption"><strong>Figure 3.1 · Conceptual Framework of the Study</strong><span>From original proposal · Click to enlarge</span></figcaption></figure>
+      <div class="explain"><strong style="color:#dce5ed">How to read the framework</strong><p style="margin:10px 0 0">1. <strong>Governance references:</strong> AIGE, BNM and SC Malaysia provide the guidance base.</p><p style="margin:8px 0 0">2. <strong>Dimension extraction:</strong> the study focuses on accountability, transparency, fairness, risk management and data governance.</p><p style="margin:8px 0 0">3. <strong>Evaluation:</strong> the questionnaire examines awareness of the principles and their implementation in organisations.</p><p style="margin:8px 0 0">4. <strong>Gap identification:</strong> awareness and implementation are compared to identify differences between understanding and practice.</p><p style="margin:8px 0 0">5. <strong>Recommendations:</strong> the identified gaps inform recommendations for strengthening AI governance practices.</p></div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <figure class="figure-card framework-image"><a href="./assets/figure-2-2-malaysia-aige-principles.png" target="_blank" rel="noopener"><img src="./assets/figure-2-2-malaysia-aige-principles.png" alt="Figure 2.2 Malaysia AI Governance Principles from the original proposal"></a><figcaption class="figure-caption"><strong>Figure 2.2 · Malaysia AI Governance Principles</strong><span>Original proposal figure</span></figcaption></figure>
+      <figure class="figure-card framework-image"><a href="./assets/figure-2-3-ai-legal-governance.jpg" target="_blank" rel="noopener"><img src="./assets/figure-2-3-ai-legal-governance.jpg" alt="Figure 2.3 AI Legal Governance in the Malaysian Financial Sector from the original proposal"></a><figcaption class="figure-caption"><strong>Figure 2.3 · AI Legal Governance in the Malaysian Financial Sector</strong><span>Original proposal figure</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section" id="methodology">
+    <div class="section-head"><p>05 / RESEARCH METHODOLOGY</p><h2>A quantitative, survey-based approach</h2><p class="section-intro">The proposal adopts a cross-sectional design to capture a snapshot of AI adoption, governance awareness and implementation at a particular point in time.</p></div>
+    <div class="grid2">
+      <article class="card"><span class="num">RESEARCH DESIGN</span><h3>Quantitative and cross-sectional</h3><p>A structured questionnaire is used to collect standardised, measurable responses. The cross-sectional design focuses on the current condition of AI governance awareness and implementation, rather than tracking changes over multiple periods.</p></article>
+      <article class="card"><span class="num">EXPECTED RESPONSES</span><h3>Approximately 30–80 participants</h3><p>The proposal anticipates approximately 30 to 80 responses from professionals working in Malaysian financial institutions. This is a planned target stated in the proposal, not a claim about completed data collection.</p></article>
+      <article class="card"><span class="num">SAMPLING STRATEGY</span><h3>Purposive with convenience sampling support</h3><p>Purposive sampling targets people relevant to the study, particularly professionals in IT, AI, risk management, compliance, data management, digital transformation, governance and management. Convenience sampling may support access where participant availability is limited.</p></article>
+      <article class="card"><span class="num">DATA COLLECTION</span><h3>Structured online questionnaire</h3><p>Primary data is collected directly from the target respondents. The questionnaire is intended for distribution through email, WhatsApp, LinkedIn and professional networks.</p></article>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card"><span class="num">TARGET ORGANISATIONS</span><h3>Financial-sector coverage</h3><p>Commercial banks · Islamic banks · Fintech companies · Insurance and takaful operators · Capital-market-related institutions.</p></div>
+      <div class="card"><span class="num">TARGET PROFESSIONALS</span><h3>Relevant organisational roles</h3><p>Respondents may come from AI, information technology, digital transformation, technology risk, compliance, data management, governance or management-related units.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="procedure">
+    <div class="section-head"><p>06 / RESEARCH PROCEDURE</p><h2>From problem identification to recommendations</h2><p class="section-intro">The proposal sets out a sequential research process. Each stage prepares the next, from reviewing governance guidance to analysing survey responses and identifying practical gaps.</p></div>
+    <div class="grid2">
+      <figure class="figure-card flow-figure"><a href="./assets/figure-3-2-research-flowchart.png" target="_blank" rel="noopener"><img src="./assets/figure-3-2-research-flowchart.png" alt="Figure 3.2 Research Procedure Flowchart from the original FYP proposal"></a><figcaption class="figure-caption"><strong>Figure 3.2 · Research Procedure Flowchart</strong><span>Original proposal figure · Click to enlarge</span></figcaption></figure>
+      <div class="steps">
+        <div class="step"><b>01</b><span><strong>Problem identification</strong><br>Define the issue around AI adoption and governance implementation.</span></div>
+        <div class="step"><b>02</b><span><strong>Literature review</strong><br>Review AIGE, BNM and SC Malaysia guidance and related studies.</span></div>
+        <div class="step"><b>03</b><span><strong>Identify research gap</strong><br>Establish the gap between governance guidance and actual practice.</span></div>
+        <div class="step"><b>04</b><span><strong>Questionnaire development</strong><br>Prepare items based on the objectives and five dimensions.</span></div>
+        <div class="step"><b>05</b><span><strong>Pilot study</strong><br>Test the questionnaire with a small group before the main distribution.</span></div>
+        <div class="step"><b>06</b><span><strong>Questionnaire refinement</strong><br>Improve unclear instructions, wording and questions.</span></div>
+        <div class="step"><b>07</b><span><strong>Questionnaire distribution</strong><br>Share the structured online survey with relevant professionals.</span></div>
+        <div class="step"><b>08</b><span><strong>Data collection</strong><br>Gather responses from the selected target participants.</span></div>
+        <div class="step"><b>09</b><span><strong>Data analysis</strong><br>Clean, code and analyse responses using Excel and SPSS.</span></div>
+        <div class="step"><b>10</b><span><strong>Gap analysis and recommendations</strong><br>Interpret governance gaps and develop recommendations.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="questionnaire">
+    <div class="section-head"><p>07 / QUESTIONNAIRE DESIGN</p><h2>How the research instrument is organised</h2><p class="section-intro">The preliminary questionnaire was designed in Google Forms. Its sections cover respondent background, AI adoption, the five governance dimensions, and awareness and implementation of AI governance practices.</p></div>
+    <div class="question-sections">
+      <div class="q-section"><b>SECTION A</b><span>Demographic information</span></div>
+      <div class="q-section"><b>SECTION B</b><span>AI adoption</span></div>
+      <div class="q-section"><b>SECTION C</b><span>Accountability</span></div>
+      <div class="q-section"><b>SECTION D</b><span>Transparency</span></div>
+      <div class="q-section"><b>SECTION E</b><span>Fairness</span></div>
+      <div class="q-section"><b>SECTION F</b><span>Risk management</span></div>
+      <div class="q-section"><b>SECTION G</b><span>Data governance</span></div>
+      <div class="q-section"><b>SECTION H</b><span>Awareness and implementation</span></div>
+    </div>
+    <div class="explain" style="margin-top:14px"><strong style="color:#dce5ed">Five-point Likert scale</strong><p style="margin:8px 0 0">The governance statements use a five-point scale so responses can be coded and analysed consistently.</p><div class="likert"><span>1 · Strongly Disagree</span><span>2 · Disagree</span><span>3 · Neutral</span><span>4 · Agree</span><span>5 · Strongly Agree</span></div></div>
+    <div class="grid2" style="margin-top:16px">
+      <figure class="figure-card"><a href="./assets/figure-3-4-questionnaire-overview.jpg" target="_blank" rel="noopener"><img src="./assets/figure-3-4-questionnaire-overview.jpg" alt="Figure 3.4 Overview of Preliminary Questionnaire"></a><figcaption class="figure-caption"><strong>Figure 3.4 · Preliminary Questionnaire Overview</strong><span>Original proposal screenshot</span></figcaption></figure>
+      <figure class="figure-card"><a href="./assets/figure-3-5-questionnaire-demographics.png" target="_blank" rel="noopener"><img src="./assets/figure-3-5-questionnaire-demographics.png" alt="Figure 3.5 Sample Demographic Section of the Questionnaire"></a><figcaption class="figure-caption"><strong>Figure 3.5 · Demographic Section</strong><span>Original proposal screenshot</span></figcaption></figure>
+    </div>
+    <div style="max-width:820px;margin:16px auto 0">
+      <figure class="figure-card"><a href="./assets/figure-3-6-questionnaire-likert.jpg" target="_blank" rel="noopener"><img src="./assets/figure-3-6-questionnaire-likert.jpg" alt="Figure 3.6 Sample Likert Scale Item for Accountability Dimension"></a><figcaption class="figure-caption"><strong>Figure 3.6 · Sample Likert Item: Accountability</strong><span>Original proposal screenshot</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section" id="analysis">
+    <div class="section-head"><p>08 / DATA ANALYSIS</p><h2>Turning questionnaire responses into evidence</h2><p class="section-intro">The proposal uses Microsoft Excel for data cleaning and preparation, followed by SPSS for quantitative analysis. Responses are coded using the five-point Likert scale.</p></div>
+    <div class="analysis-grid">
+      <article class="analysis-card"><h3>01 · Descriptive analysis</h3><p>Frequency and percentage describe respondent profiles and response distributions. Mean scores summarise AI adoption, the five governance dimensions, awareness and implementation. Standard deviation shows how closely or widely responses vary.</p><div class="formula">Mean = Σx / n</div></article>
+      <article class="analysis-card"><h3>02 · Inferential analysis</h3><p>Pearson correlation is proposed to examine the strength and direction of relationships between the five AI governance dimensions and awareness and implementation levels.</p><div class="formula">Pearson correlation: r</div></article>
+      <article class="analysis-card"><h3>03 · Governance gap analysis</h3><p>Awareness scores are compared with implementation scores. A positive gap indicates awareness is higher than implementation, suggesting principles may be understood but not fully applied.</p><div class="formula">Governance Gap = Mean Awareness Score − Mean Implementation Score</div></article>
+      <article class="analysis-card"><h3>04 · Reliability analysis</h3><p>Cronbach's Alpha is used in SPSS to examine the internal consistency of questionnaire items across the measured variables. The proposal considers a value of 0.70 and above acceptable.</p><div class="formula">Cronbach's Alpha · α ≥ 0.70</div></article>
+    </div>
+    <div class="callout" style="margin-top:14px">Before analysis, responses are checked for missing values, duplicates, invalid or incomplete entries. Likert responses are coded from 1 (Strongly Disagree) to 5 (Strongly Agree). Mean scores are interpreted from Very Low to Very High using the ranges stated in the proposal.</div>
+  </section>
+
+  <section class="section" id="quality-ethics">
+    <div class="section-head"><p>09 / QUALITY & ETHICS</p><h2>Questionnaire quality and participant protection</h2></div>
+    <div class="grid2">
+      <article class="card"><span class="num">VALIDITY & RELIABILITY</span><h3>Review, pilot test and consistency checks</h3><p>Content validity is considered by developing questionnaire items from the research objectives, conceptual framework, five governance dimensions and relevant literature. A pilot test involving approximately 5–10 participants is proposed to review clarity, instructions and wording. Cronbach's Alpha is then used to assess internal consistency, with 0.70 and above treated as acceptable in the proposal.</p></article>
+      <article class="card"><span class="num">ETHICAL CONSIDERATIONS</span><h3>Voluntary participation and confidentiality</h3><p>Respondents are to receive information about the study before completing the questionnaire. Participation is voluntary, and respondents may choose not to participate or withdraw. The proposal also states that sensitive details such as identification numbers, addresses, salary and private banking information will not be collected.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="timeline">
+    <div class="section-head"><p>10 / RESEARCH TIMELINE</p><h2>Planned work from March 2026 to February 2027</h2><p class="section-intro">The proposal's Gantt chart organises the work from problem identification and literature review through questionnaire preparation, pilot testing, data collection, analysis and final reporting.</p></div>
+    <figure class="figure-card"><a href="./assets/figure-3-3-research-timeline.jpg" target="_blank" rel="noopener"><img src="./assets/figure-3-3-research-timeline.jpg" alt="Figure 3.3 Research Timeline Gantt Chart from March 2026 to February 2027"></a><figcaption class="figure-caption"><strong>Figure 3.3 · Research Timeline (Gantt Chart)</strong><span>Original proposal figure · Click to enlarge</span></figcaption></figure>
+    <p class="timeline-note">Timeline shown as planned in the proposal. It is presented as the original research schedule, not as confirmation that every activity was completed on those dates.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><p>11 / EXPECTED CONTRIBUTION</p><h2>From governance awareness to stronger implementation</h2></div>
+    <div class="callout">The study is intended to provide a clearer picture of AI adoption, awareness and implementation of AI governance practices among Malaysian financial institutions. By examining the five dimensions and comparing awareness with implementation, it aims to identify areas where organisational practices may need improvement and support recommendations for responsible AI governance in the financial sector.</div>
+  </section>
+
+  <div class="poster-layout grid2" style="align-items:center">
+    <div class="figure-card"><a href="./assets/fyp-ai-governance-poster.jpg" target="_blank" rel="noopener"><img src="./assets/fyp-ai-governance-poster.jpg" alt="Research poster for the empirical study on AI adoption and governance policies in Malaysian financial institutions"></a><p class="timeline-note">Original research poster presented at Techno Connect 2026.</p></div>
+    <div class="card"><p class="eyebrow">PROJECT INFORMATION</p><h2 style="font-size:22px;line-height:1.3;margin:0 0 12px">Research grounded in Malaysian financial-sector practice.</h2><div class="statline"><span>Researcher</span><strong>Mohamad Mahadi Shaaban bin Zahiruddin</strong></div><div class="statline"><span>Programme</span><strong>B.IT (Hons), Artificial Intelligence</strong></div><div class="statline"><span>University</span><strong>Universiti Malaysia Kelantan</strong></div><div class="statline"><span>Supervisor</span><strong>Prof. Dr. Nooraini binti Yusoff</strong></div><div class="statline"><span>Student ID</span><strong>S23A0140</strong></div><p class="timeline-note">Project content is based on the FYP proposal. No final research results are claimed on this page.</p></div>
+  </div>
+</main>
+<footer class="wrap"><span>© 2027 MOHAMAD MAHADI SHAABAN BIN ZAHIRUDDIN</span><span>AI ADOPTION · AI GOVERNANCE · QUANTITATIVE RESEARCH</span></footer>
+</body>
+</html>

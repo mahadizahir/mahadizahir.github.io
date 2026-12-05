@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b09">
+<meta name="description" content="TUAH AI workshop project — an AI automation and agentic AI system developed during a UTM freelancers workshop.">
+<title>TUAH AI | Mahadi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1117;--panel:#111a22;--panel2:#15212a;--line:rgba(148,163,184,.17);--text:#e8eef4;--muted:#a8b4c0;--soft:#7f8d9a;--green:#34d399;--mint:#a7f3d0;--teal:#2dd4bf;--white:#f8fafc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background-color:#0D1117;background-image:radial-gradient(ellipse 72% 48% at 94% 0%,rgba(25,94,122,.19) 0%,rgba(25,94,122,.08) 38%,transparent 74%),radial-gradient(ellipse 58% 42% at 4% 30%,rgba(16,185,129,.075) 0%,transparent 72%),radial-gradient(ellipse 70% 52% at 52% 100%,rgba(18,52,73,.12) 0%,transparent 76%),linear-gradient(180deg,#0D1117 0%,#0B1219 52%,#0D1117 100%);background-attachment:fixed;color:var(--text);font-family:"DM Sans",Inter,system-ui,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}img{max-width:100%}.wrap{width:min(1160px,calc(100% - 44px));margin:auto;position:relative}.mono{font-family:"JetBrains Mono",monospace}
+nav{position:sticky;top:0;z-index:30;background:rgba(11,17,23,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav-inner{height:68px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;font:600 14px "JetBrains Mono",monospace;color:var(--mint);letter-spacing:-.03em}
+.brand .brand-cursor{color:var(--mint);animation:mahadiCursorBlink 1s steps(2,start) infinite}
+@keyframes mahadiCursorBlink{to{visibility:hidden}}
+.back{font-size:13px;font-weight:600;color:#cbd5e1;border:1px solid var(--line);border-radius:9px;padding:9px 14px;background:rgba(255,255,255,.025);transition:.2s}
+.back:hover{border-color:rgba(52,211,153,.5);color:var(--mint)}
+main{padding:34px 0 90px}
+.kicker{display:inline-flex;align-items:center;gap:9px;width:max-content;max-width:100%;padding:8px 12px;border-radius:999px;border:1px solid rgba(52,211,153,.35);background:rgba(5,24,19,.72);color:var(--mint);font:500 10px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
+.kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px rgba(52,211,153,.7)}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:500px;margin-bottom:54px;border:1px solid rgba(148,163,184,.22);border-radius:24px;background:#081016;box-shadow:0 28px 90px rgba(0,0,0,.3);display:flex;align-items:stretch}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:url("assets/tuah-ai-workshop-banner.webp");background-size:cover;background-position:center 43%;transform:scale(1.01)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,10,15,.94) 0%,rgba(5,10,15,.79) 43%,rgba(5,10,15,.24) 100%),linear-gradient(0deg,rgba(5,10,15,.82),transparent 58%)}
+.hero-content{max-width:760px;min-height:500px;padding:48px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero h1{max-width:720px;font-size:clamp(32px,4.6vw,53px);line-height:1.08;letter-spacing:-.045em;margin:0 0 17px;font-weight:800;color:#f1f5f9}
+.hero h1 .accent{color:#2dd4bf}
+.hero p{max-width:690px;color:#d0d8e1;font-size:14px;line-height:1.9;margin:0;text-shadow:0 1px 2px rgba(0,0,0,.22)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.chip{font:10px "JetBrains Mono",monospace;color:#dce5ed;letter-spacing:.04em;padding:7px 10px;border:1px solid rgba(226,232,240,.18);background:rgba(15,23,32,.6);border-radius:8px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);color:#a8b4c0;font:9px "JetBrains Mono",monospace;letter-spacing:.08em}
+.meta b{color:#e8eef4;font-weight:600}
+.section{margin:66px 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;margin-bottom:22px}
+.section-index{font:11px "JetBrains Mono",monospace;color:var(--green);letter-spacing:.12em;margin-bottom:8px}
+.section-head h2{font-size:clamp(25px,3.4vw,36px);line-height:1.15;letter-spacing:-.04em;margin:0;color:#e8eef4}
+.section-head p{max-width:600px;color:var(--muted);font-size:14px;line-height:1.85;margin:0}
+.grid-2{display:grid;grid-template-columns:1.08fr .92fr;gap:18px}
+.panel{background:linear-gradient(145deg,rgba(22,27,34,.98),rgba(16,24,32,.98));border:1px solid var(--line);border-radius:16px;padding:26px}
+.panel h3{font-size:17px;margin:0 0 10px;letter-spacing:-.02em;color:#e8eef4}.panel p{font-size:14px;line-height:1.9;color:var(--muted);margin:0}.panel p+p{margin-top:12px}
+.facts{display:grid;gap:0}.fact{padding:13px 0;border-bottom:1px solid rgba(148,163,184,.13)}.fact:last-child{border-bottom:0}.fact b{display:block;font:10px "JetBrains Mono",monospace;color:var(--green);letter-spacing:.09em;margin-bottom:4px;text-transform:uppercase}.fact span{font-size:13px;color:#cbd5e1}
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{padding:20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#111a22,#0e1720)}.card .num{font:10px "JetBrains Mono",monospace;color:var(--green);letter-spacing:.1em}.card h3{font-size:15px;margin:9px 0 6px;color:#e8eef4}.card p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+.workflow{padding:25px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(22,27,34,.96),rgba(13,20,28,.98))}
+.flow-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:stretch}
+.step{position:relative;min-height:112px;padding:17px 12px;border:1px solid rgba(52,211,153,.23);border-radius:12px;background:rgba(7,19,23,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.step strong{font-size:13px;color:#e8eef4;line-height:1.4}.step small{margin-top:7px;color:var(--mint);font:9px "JetBrains Mono",monospace;letter-spacing:.08em}
+.step:not(:last-child):after{content:"";position:absolute;left:calc(100% + 4px);top:50%;width:14px;height:2px;background:var(--green);transform-origin:left center;animation:flowline 1.8s ease-in-out infinite}
+.step:not(:last-child):before{content:"";position:absolute;left:calc(100% + 13px);top:calc(50% - 4px);width:7px;height:7px;border-top:2px solid var(--green);border-right:2px solid var(--green);transform:rotate(45deg);animation:flowhead 1.8s ease-in-out infinite}
+@keyframes flowline{0%,100%{opacity:.35;transform:scaleX(.45)}50%{opacity:1;transform:scaleX(1)}}@keyframes flowhead{0%,100%{opacity:.35;transform:translateX(-4px) rotate(45deg)}50%{opacity:1;transform:translateX(1px) rotate(45deg)}}
+.note{margin-top:20px;padding:16px 18px;border-left:2px solid var(--green);background:rgba(16,185,129,.055);color:var(--muted);font-size:13px;line-height:1.85}.note b{color:var(--mint)}
+.footer{margin-top:85px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--soft);font:10px "JetBrains Mono",monospace;letter-spacing:.08em}
+
+/* TUAH AI screenshot showcase — framed with the Mahadi emerald/mint palette */
+.showcase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.showcase-card{overflow:hidden;border:1px solid rgba(52,211,153,.2);border-radius:16px;background:linear-gradient(145deg,rgba(17,26,34,.98),rgba(12,20,27,.98));box-shadow:0 16px 42px rgba(0,0,0,.16);transition:border-color .22s ease,transform .22s ease}
+.showcase-card:hover{border-color:rgba(52,211,153,.48);transform:translateY(-2px)}
+.showcase-media{padding:12px;background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(45,212,191,.025));border-bottom:1px solid rgba(52,211,153,.14)}
+.showcase-media img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;object-position:center;border-radius:9px;background:#080e12}
+.showcase-copy{padding:20px 21px 22px}
+.showcase-label{display:flex;align-items:center;gap:9px;margin-bottom:9px;color:var(--mint);font:10px "JetBrains Mono",monospace;letter-spacing:.11em;text-transform:uppercase}
+.showcase-label:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 12px rgba(52,211,153,.55)}
+.showcase-copy h3{font-size:17px;line-height:1.35;margin:0 0 9px;color:#e8eef4;letter-spacing:-.02em}
+.showcase-copy p{font-size:13px;line-height:1.85;color:var(--muted);margin:0}
+.showcase-copy p+p{margin-top:9px}
+.showcase-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.showcase-tag{padding:5px 8px;border:1px solid rgba(52,211,153,.2);border-radius:7px;background:rgba(16,185,129,.055);color:#a7f3d0;font:9px "JetBrains Mono",monospace;letter-spacing:.035em}
+.showcase-note{margin-top:18px;padding:16px 18px;border:1px solid rgba(52,211,153,.16);border-left:2px solid var(--green);border-radius:0 10px 10px 0;background:rgba(16,185,129,.045);color:var(--muted);font-size:12px;line-height:1.85}
+.showcase-note strong{color:var(--mint)}
+@media(max-width:760px){.showcase-grid{grid-template-columns:1fr}.showcase-media img{max-height:none}}
+.tailscale-card .showcase-media{display:flex;justify-content:center;align-items:center}
+.tailscale-card .showcase-media img{width:auto;max-width:100%;height:560px;max-height:72vh;object-fit:contain;margin:0 auto}
+@media(max-width:760px){.tailscale-card .showcase-media img{height:620px;max-height:78vh;width:auto;max-width:100%}}
+
+@media(max-width:920px){.grid-2{grid-template-columns:1fr}.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-row{grid-template-columns:1fr;gap:18px}.step{min-height:82px}.step:not(:last-child):after{left:50%;top:calc(100% + 1px);width:2px;height:14px;transform-origin:top center;animation:flowline-v 1.8s ease-in-out infinite}.step:not(:last-child):before{left:calc(50% - 4px);top:calc(100% + 10px);transform:rotate(135deg);animation:flowhead-v 1.8s ease-in-out infinite}@keyframes flowline-v{0%,100%{opacity:.35;transform:scaleY(.45)}50%{opacity:1;transform:scaleY(1)}}@keyframes flowhead-v{0%,100%{opacity:.35;transform:translateY(-4px) rotate(135deg)}50%{opacity:1;transform:translateY(1px) rotate(135deg)}}}
+@media(max-width:650px){.wrap{width:min(100% - 28px,1160px)}main{padding:22px 0 65px}.hero{min-height:620px;margin-bottom:42px}.hero:before{background-position:58% center}.hero:after{background:linear-gradient(0deg,rgba(5,10,15,.97) 0%,rgba(5,10,15,.8) 56%,rgba(5,10,15,.18) 100%)}.hero-content{min-height:620px;padding:25px 22px}.hero h1{font-size:clamp(31px,8vw,43px)}.hero p{font-size:13px}.section{margin:54px 0}.section-head{display:block}.section-head p{margin-top:12px}.card-grid{grid-template-columns:1fr}.panel{padding:21px}.nav-inner{height:61px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+  <link rel="stylesheet" href="./assets/portfolio-brand.css">
+<link rel="stylesheet" href="./assets/portfolio-background.css">
+<script defer src="./assets/portfolio-reveal.js"></script>
+</head>
+<body class="portfolio-animated">
+<div class="portfolio-background" aria-hidden="true"></div>
+<nav>
+  <div class="wrap nav-inner">
+    <a class="portfolio-brand" href="./index.html">&lt;mahadi<span class="brand-cursor">_</span>&gt;</a>
+    <a class="back" href="./index.html">← Back to portfolio</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="hero-content">
+      <div class="kicker">AI Automation &amp; Agentic AI · Workshop Showcase</div>
+      <h1>Building practical AI<br>systems for freelance work, <span class="accent">through a 5-day workshop.</span></h1>
+      <p>TUAH AI was produced during <strong>AI Automation &amp; Agentic AI by UTM for Freelancers</strong>, an intensive five-day workshop focused on designing sellable automation solutions for freelance work. Throughout the programme, we learned how to structure automation workflows with n8n, explore agent-based logic with Hermes AI Agent, and translate those ideas into a clear, presentable system concept. On the final day, each team presented its project for evaluation, and TUAH AI was showcased as a Malay-inspired digital assistant with a command-centre interface, modular functions and strong potential as an AI-powered freelance solution.</p>
+<div class="meta">
+        <span>PROJECT <b>04</b></span>
+        <span>TOOLS <b>n8n · Hermes AI Agent</b></span>
+        <span>FORMAT <b>5-DAY WORKSHOP + FINAL EVALUATION</b></span>
+      </div>
+    </div>
+  </header>
+
+
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-index">01 / PROJECT OVERVIEW</div>
+        <h2>Built from workshop learning into a presentable AI concept</h2>
+      </div>
+      <p>The project reflects the workshop's emphasis on creating service-ready AI solutions. It turns the learning process into a cohesive system concept rather than a disconnected demo.</p>
+    </div>
+    <div class="grid-2">
+      <article class="panel">
+        <h3>From learning framework to project presentation</h3>
+        <p>TUAH AI was shaped during a five-day workshop focused on AI automation and agentic AI for freelancers. Throughout the programme, participants were introduced to the mindset of building AI solutions that can be packaged as services, offered to clients and expanded into freelance work opportunities.</p>
+        <p>The project positions TUAH AI as a culturally distinctive digital assistant with a unified dashboard experience. Instead of being limited to simple chat interaction, it is framed as a broader system concept that can organise information, support user actions and connect to automated workflows. This made it suitable for the final evaluation, where the project was presented as both a technical concept and a potentially marketable freelance solution.</p>
+      </article>
+      <aside class="panel">
+        <h3>Workshop context</h3>
+        <div class="facts">
+          <div class="fact"><b>Programme</b><span>AI Automation &amp; Agentic AI by UTM for Freelancers</span></div>
+          <div class="fact"><b>Duration</b><span>5-day guided workshop</span></div>
+          <div class="fact"><b>Learning focus</b><span>Automation design, agentic workflow thinking and sellable AI solution building</span></div>
+          <div class="fact"><b>Main tools</b><span>n8n and Hermes AI Agent</span></div>
+          <div class="fact"><b>Outcome</b><span>Final project presentation and evaluation on the last day</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-index">02 / WHAT THE WORKSHOP DEVELOPED</div>
+        <h2>Key areas strengthened through the programme</h2>
+      </div>
+      <p>These were the main directions covered in the workshop and demonstrated through the TUAH AI presentation.</p>
+    </div>
+    <div class="card-grid">
+      <article class="card">
+        <div class="num">01 · AI SOLUTION DESIGN</div>
+        <h3>Thinking beyond a chatbot</h3>
+        <p>The workshop encouraged participants to design AI products as complete systems, with defined user goals, clear use cases and potential commercial value for freelance offerings.</p>
+      </article>
+      <article class="card">
+        <div class="num">02 · AUTOMATION</div>
+        <h3>Workflow building with n8n</h3>
+        <p>Participants learned how automated workflows can connect system actions, handle repeatable tasks and support scalable service delivery through no-code or low-code automation.</p>
+      </article>
+      <article class="card">
+        <div class="num">03 · AGENTIC AI</div>
+        <h3>Exploring Hermes AI Agent</h3>
+        <p>The programme introduced agent-based interaction ideas, helping participants understand how AI agents can coordinate steps, manage context and support richer task execution.</p>
+      </article>
+      <article class="card">
+        <div class="num">04 · SYSTEM POSITIONING</div>
+        <h3>Building something marketable</h3>
+        <p>The project was guided toward a service-ready concept that could be presented not only as a technical exercise, but also as a solution with freelance and commercial potential.</p>
+      </article>
+      <article class="card">
+        <div class="num">05 · PRESENTATION</div>
+        <h3>Evaluation through final pitching</h3>
+        <p>On the final day, participants presented their project direction, system concept and value proposition, demonstrating how the workshop learning had been applied in practice.</p>
+      </article>
+      <article class="card">
+        <div class="num">06 · TUAH AI CONCEPT</div>
+        <h3>A Malay-inspired AI assistant</h3>
+        <p>TUAH AI was presented as a distinctive assistant concept that blends local identity, clear modular structure and automation-focused thinking into one unified project idea.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-index">03 / SYSTEM DIRECTION</div>
+        <h2>How the concept is structured</h2>
+      </div>
+      <p>At a high level, TUAH AI is positioned as an assistant layer on top of user interaction, agentic decision flow and workflow automation.</p>
+    </div>
+    <div class="workflow">
+      <div class="flow-row">
+        <div class="step"><strong>User Interaction</strong><small>DASHBOARD &amp; PROMPTS</small></div>
+        <div class="step"><strong>TUAH AI Logic</strong><small>ASSISTANT ORCHESTRATION</small></div>
+        <div class="step"><strong>Hermes AI Agent</strong><small>AGENTIC REASONING</small></div>
+        <div class="step"><strong>n8n Workflows</strong><small>ACTION &amp; AUTOMATION</small></div>
+      </div>
+      <div class="note"><b>Conceptual workflow:</b> the user interacts with the interface, the assistant coordinates the request, Hermes AI Agent represents the agentic reasoning layer, and n8n provides the workflow automation layer that can turn approved actions into repeatable processes.</div>
+    </div>
+  </section>
+
+
+  <section class="section" id="tuah-interface-showcase">
+    <div class="section-head">
+      <div>
+        <div class="section-index">04 / TUAH AI INTERFACE SHOWCASE</div>
+        <h2>Inside the TUAH AI system</h2>
+      </div>
+      <p>The screenshots below follow the main user journey through TUAH AI, starting with the Balai Utama command centre, followed by written interaction, secure cross-device access and voice controls. Together, they show how the system brings its main modules into one interface.</p>
+    </div>
+
+    <div class="showcase-grid">
+
+      <article class="showcase-card">
+        <div class="showcase-media">
+          <img src="assets/tuah-ai-dashboard.webp" alt="TUAH AI Balai Utama desktop command-centre dashboard with the Nadi TUAH panel, daily briefing, weather information and task summary" loading="lazy">
+        </div>
+        <div class="showcase-copy">
+          <div class="showcase-label">SCREEN_01 · COMMAND CENTRE OVERVIEW</div>
+          <h3>Balai Utama — the central command dashboard</h3>
+          <p>Balai Utama is the main entry point to TUAH AI. The desktop dashboard brings the assistant identity, daily briefing and key system information into one command-centre view. Its navigation provides access to the platform's main areas, including Warkah for written conversations, Amanah for task management, Waktu for calendar functions and other supporting modules.</p>
+          <p>The overview also presents a summary of open tasks, completed items and pending matters, alongside contextual information such as the daily schedule and briefing. This gives users a central place to review the system at a glance before moving into a specific module.</p>
+        </div>
+      </article>
+
+      <article class="showcase-card">
+        <div class="showcase-media">
+          <img src="assets/tuah-warkah-conversation.webp" alt="TUAH AI Warkah conversation interface with chat history, model status and message composer" loading="lazy">
+        </div>
+        <div class="showcase-copy">
+          <div class="showcase-label">SCREEN_02 · WRITTEN CONVERSATION</div>
+          <h3>Warkah — the text-based AI conversation space</h3>
+          <p>Warkah provides the written interaction area where users can submit questions and instructions to TUAH AI. The interface separates the conversation history from the message composer, making previous exchanges easier to review while allowing a new request to be entered at the bottom of the page.</p>
+          <p>The model status is displayed in the conversation header so users can see whether the language-model connection is available. The screenshot also shows a connection-related response in the conversation history, making the interface useful for demonstrating both the interaction flow and the importance of checking service availability.</p>
+        </div>
+      </article>
+
+      <article class="showcase-card tailscale-card">
+        <div class="showcase-media">
+          <img src="assets/tuah-mobile-tailscale.webp" alt="TUAH AI Balai Utama dashboard displayed in a mobile browser on a smartphone" loading="lazy">
+        </div>
+        <div class="showcase-copy">
+          <div class="showcase-label">SCREEN_03 · CROSS-PLATFORM ACCESS</div>
+          <h3>Access TUAH AI across devices with Tailscale</h3>
+          <p>Tailscale provides a private network connection that allows authorised devices to reach the TUAH AI service without making the development interface publicly accessible. Once the host device and the phone or computer are connected to the same authorised Tailscale network, users can open the same web interface from different devices.</p>
+          <p>This mobile screenshot demonstrates the Balai Utama interface viewed through a smartphone browser. The responsive layout makes the command centre accessible beyond a desktop screen, supporting a more flexible way to check the assistant and its modules while away from the main workstation. Availability depends on the host service being online and the accessing device being connected to the authorised network.</p>
+          <div class="showcase-tags">
+            <span class="showcase-tag">TAILSCALE</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="showcase-card">
+        <div class="showcase-media">
+          <img src="assets/tuah-balai-bicara-voice.webp" alt="TUAH AI Balai Bicara voice assistant settings showing speech recognition, text-to-speech, voice examples and microphone controls" loading="lazy">
+        </div>
+        <div class="showcase-copy">
+          <div class="showcase-label">SCREEN_04 · VOICE ASSISTANT</div>
+          <h3>Balai Bicara — voice interaction and speech settings</h3>
+          <p>Balai Bicara is the voice-assistant area of TUAH AI. The interface presents speech-to-text and text-to-speech capabilities, displays the available system voice options and provides example phrases that users can use to address the assistant or issue a spoken request.</p>
+          <p>The settings area includes a configurable wake phrase, speech-rate control and an option for continuous microphone monitoring. The screenshot also indicates that a Malay (Malaysia) voice is not currently installed on the device, so the browser may use the nearest available system voice. Actual voice availability therefore depends on the browser and operating-system speech services.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="showcase-note">
+      <strong>Implementation note:</strong> The showcase is arranged in the order a user would explore the system: the Balai Utama desktop command centre, Warkah conversations, mobile access through the private Tailscale network, and Balai Bicara voice controls. Tailscale supports secure access from authorised devices; the host service must remain online and each accessing device must be connected to the authorised network.
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>MAHADI · SELECTED PROJECTS</span>
+    <span>TUAH AI / WORKSHOP PROJECT</span>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0D1117">
+<meta name="description" content="Intelligent Restaurant Review: a web-based restaurant review platform with NLP sentiment analysis and Groq AI-powered insights.">
+<title>Intelligent Restaurant Review | Mahadi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1117;--panel:#111a22;--panel2:#15212a;--line:rgba(148,163,184,.17);--text:#e8eef4;--muted:#a8b4c0;--soft:#7f8d9a;--green:#34d399;--mint:#a7f3d0;--teal:#2dd4bf;--white:#f8fafc}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{
+margin:0;
+background-color:#0D1117;
+background-image:
+  radial-gradient(ellipse 72% 48% at 94% 0%, rgba(25,94,122,.19) 0%, rgba(25,94,122,.08) 38%, transparent 74%),
+  radial-gradient(ellipse 58% 42% at 4% 30%, rgba(16,185,129,.075) 0%, transparent 72%),
+  radial-gradient(ellipse 70% 52% at 52% 100%, rgba(18,52,73,.12) 0%, transparent 76%),
+  linear-gradient(180deg,#0D1117 0%,#0B1219 52%,#0D1117 100%);
+background-attachment:fixed;
+color:var(--text);
+font-family:"DM Sans",Inter,system-ui,sans-serif;
+line-height:1.7}
+
+a{color:inherit;text-decoration:none}.mono{font-family:"JetBrains Mono",monospace}.wrap{width:min(1160px,calc(100% - 44px));margin:auto;position:relative}
+nav{position:sticky;top:0;z-index:20;background:rgba(11,17,23,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav-inner{height:68px;display:flex;align-items:center;justify-content:space-between}.brand{font:600 14px "JetBrains Mono",monospace;color:var(--mint);letter-spacing:-.03em}.brand span{color:var(--green);animation:blink 1.2s steps(2,start) infinite}@keyframes blink{to{visibility:hidden}}
+.back{font-size:13px;font-weight:600;color:#d7e0e8;border:1px solid var(--line);border-radius:10px;padding:9px 14px;background:rgba(255,255,255,.025);transition:.2s}.back:hover{border-color:rgba(52,211,153,.5);color:var(--mint)}
+main{padding:34px 0 88px}
+.kicker{display:inline-flex;align-items:center;gap:9px;color:var(--mint);font:500 10px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+.kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px rgba(52,211,153,.7)}
+.event{position:relative;isolation:isolate;overflow:hidden;min-height:500px;margin-bottom:54px;border:1px solid rgba(148,163,184,.22);border-radius:24px;background:#081016;box-shadow:0 28px 90px rgba(0,0,0,.3)}
+.event>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:-2}
+.event:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,10,15,.96) 0%,rgba(5,10,15,.85) 40%,rgba(5,10,15,.2) 100%),linear-gradient(0deg,rgba(5,10,15,.8),transparent 65%)}
+.event-content{min-height:500px;max-width:760px;padding:48px;display:flex;flex-direction:column;justify-content:flex-end}
+.event-label{display:inline-flex;align-items:center;width:max-content;max-width:100%;padding:8px 12px;border:1px solid rgba(52,211,153,.35);border-radius:999px;background:rgba(5,24,19,.72);color:var(--mint);font:500 10px "JetBrains Mono",monospace;letter-spacing:.08em;margin-bottom:18px}
+.event h1{font-size:clamp(32px,4.6vw,53px);line-height:1.08;letter-spacing:-.045em;margin:0 0 17px;font-weight:800;max-width:720px}
+.gradient{background:linear-gradient(100deg,#6ee7b7,#2dd4bf,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.event p{font-size:15px;line-height:1.85;color:#d5dfe7;max-width:700px;margin:0}
+.event-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.event-tags span{font:10px "JetBrains Mono",monospace;color:#e2e8f0;padding:7px 10px;border:1px solid rgba(226,232,240,.2);border-radius:8px;background:rgba(15,23,32,.62)}
+.project-intro{max-width:900px;margin:0 auto 46px;text-align:center}
+.project-intro .kicker{justify-content:center}
+.project-intro h2{font-size:clamp(34px,5vw,55px);line-height:1.08;letter-spacing:-.05em;margin:16px 0}
+.project-intro>p{font-size:16px;line-height:1.9;color:var(--muted);max-width:850px;margin:0 auto}
+.tags{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:23px}.tag{font:10px "JetBrains Mono",monospace;color:var(--mint);padding:8px 12px;border:1px solid rgba(52,211,153,.22);background:rgba(16,185,129,.075);border-radius:9px}
+.section{margin:72px 0}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;margin-bottom:25px}
+.section-index{font:11px "JetBrains Mono",monospace;color:var(--green);letter-spacing:.12em;margin-bottom:8px}
+.section-head h2{font-size:clamp(25px,3.4vw,35px);line-height:1.15;letter-spacing:-.04em;margin:0}
+.section-head p{max-width:580px;color:var(--muted);font-size:14px;line-height:1.85;margin:0}
+.overview-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}
+.panel{background:linear-gradient(145deg,rgba(21,32,42,.96),rgba(15,24,32,.98));border:1px solid var(--line);border-radius:18px;padding:26px}
+.panel h3{font-size:17px;margin:0 0 10px;letter-spacing:-.02em}.panel p{font-size:14px;line-height:1.9;color:var(--muted);margin:0}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.fact{padding:14px;border:1px solid rgba(148,163,184,.12);border-radius:12px;background:rgba(255,255,255,.025)}
+.fact b{display:block;font:10px "JetBrains Mono",monospace;color:var(--green);letter-spacing:.07em;margin-bottom:6px}.fact span{font-size:13px;color:#d7e0e8}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.feature{position:relative;padding:23px 22px 24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(20,30,39,.97),rgba(14,22,30,.97));overflow:hidden;min-height:205px}
+.feature:after{content:"";position:absolute;width:120px;height:120px;border:1px solid rgba(52,211,153,.08);border-radius:50%;right:-72px;top:-70px}
+.feature .num{font:11px "JetBrains Mono",monospace;color:var(--green);letter-spacing:.1em}
+.feature h3{font-size:16px;line-height:1.35;margin:14px 0 9px}.feature p{font-size:13px;line-height:1.85;color:var(--muted);margin:0}
+.subscription{border:1px solid rgba(52,211,153,.25);border-radius:22px;background:linear-gradient(135deg,rgba(16,185,129,.10),rgba(17,26,34,.98) 55%);padding:30px}
+.subscription-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:23px}
+.subscription h3{font-size:23px;letter-spacing:-.035em;margin:7px 0 8px}.subscription p{max-width:780px;font-size:14px;line-height:1.85;color:#b5c2cc;margin:0}
+.premium-badge{flex:none;font:10px "JetBrains Mono",monospace;color:#a7f3d0;border:1px solid rgba(52,211,153,.32);background:rgba(16,185,129,.1);border-radius:999px;padding:8px 11px}
+.premium-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.premium{border:1px solid rgba(148,163,184,.17);background:rgba(5,12,18,.35);border-radius:14px;padding:18px}
+.premium .symbol{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(52,211,153,.12);color:var(--mint);font:600 13px "JetBrains Mono",monospace}
+.premium h4{font-size:14px;margin:12px 0 6px}.premium p{font-size:12px;line-height:1.75;color:#aab6c0}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.shot{margin:0;border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#111a22;transition:transform .25s,border-color .25s}
+.shot:hover{transform:translateY(-3px);border-color:rgba(52,211,153,.3)}
+.shot img{display:block;width:100%;height:auto;max-height:460px;object-fit:contain;background:#f4f5f2}
+.shot figcaption{padding:17px 19px 19px;border-top:1px solid var(--line)}
+.shot figcaption .caption-kicker{display:block;font:10px "JetBrains Mono",monospace;color:var(--green);letter-spacing:.09em;margin-bottom:6px}
+.shot figcaption b{display:block;font-size:15px;color:var(--text);margin-bottom:5px}
+.shot figcaption p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}
+.shot.wide{grid-column:1/-1}.shot.wide img{max-height:560px}
+.metric-intro{max-width:850px;color:var(--muted);font-size:14px;line-height:1.9;margin:-7px 0 22px}
+.metric-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px;align-items:stretch}
+.metric-explain{display:grid;gap:12px}
+.metric-card{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.metric-card b{display:block;font:11px "JetBrains Mono",monospace;color:var(--green);letter-spacing:.1em;margin-bottom:6px}
+.metric-card h3{font-size:15px;margin:0 0 6px}.metric-card p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+.metric-table{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:var(--panel)}
+.metric-table .table-title{padding:18px 20px;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
+table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:16px 18px;border-bottom:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}th{font:10px "JetBrains Mono",monospace;letter-spacing:.07em;color:var(--soft);background:#101820;text-transform:uppercase}td:first-child,th:first-child{text-align:left}tbody tr:last-child td{border-bottom:0}tbody tr:last-child{background:rgba(16,185,129,.075)}td strong{color:var(--mint)}
+.score-note{margin-top:16px;padding:17px 19px;border-left:2px solid var(--green);border-radius:0 12px 12px 0;background:rgba(16,185,129,.07);font-size:13px;line-height:1.85;color:#b7c4ce}.score-note b{color:#e5edf3}
+.tech-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tech-card{padding:21px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+.tech-card h3{font-size:14px;margin:0 0 8px}.tech-card p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+.tech-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.tech-list span{font:10px "JetBrains Mono",monospace;color:var(--mint);padding:6px 9px;border:1px solid rgba(52,211,153,.2);background:rgba(16,185,129,.07);border-radius:7px}
+.workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.workflow-step{position:relative;padding:19px 15px;border:1px solid rgba(52,211,153,.2);border-radius:14px;background:rgba(16,185,129,.045);text-align:center}
+.workflow-step strong{display:block;font-size:13px}.workflow-step span{display:block;font:10px "JetBrains Mono",monospace;color:var(--mint);margin-top:6px}
+.workflow-step:not(:last-child):after{content:"→";position:absolute;right:-13px;top:35%;color:var(--green);font-size:19px;z-index:2}
+.contribution-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.contribution{padding:25px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#15212a,#101820)}
+.contribution .label{font:10px "JetBrains Mono",monospace;color:var(--green);letter-spacing:.1em}
+.contribution h3{font-size:18px;margin:11px 0 9px}.contribution p{font-size:13px;line-height:1.9;color:var(--muted);margin:0}
+footer{border-top:1px solid var(--line);padding:25px 0;color:#748291;font:10px "JetBrains Mono",monospace;display:flex;justify-content:space-between;gap:15px}
+@media(max-width:900px){.overview-grid,.metric-layout{grid-template-columns:1fr}.feature-grid,.tech-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.event-content{max-width:690px}}
+@media(max-width:650px){.wrap{width:min(100% - 28px,1160px)}main{padding:22px 0 65px}.event{min-height:620px;margin-bottom:42px}.event>img{object-position:58% center}.event:after{background:linear-gradient(0deg,rgba(5,10,15,.97) 0%,rgba(5,10,15,.8) 56%,rgba(5,10,15,.18) 100%)}.event-content{min-height:620px;padding:25px 22px}.event p{font-size:13px}.project-intro{margin-bottom:36px}.project-intro>p{font-size:14px}.section{margin:54px 0}.section-head{display:block}.section-head p{margin-top:12px}.feature-grid,.tech-grid,.gallery,.contribution-grid,.premium-grid{grid-template-columns:1fr}.shot.wide{grid-column:auto}.facts{grid-template-columns:1fr 1fr}.workflow{grid-template-columns:1fr}.workflow-step:after{display:none!important}.subscription{padding:22px}.subscription-top{display:block}.premium-badge{display:inline-block;margin-top:15px}.panel{padding:21px}footer{flex-direction:column}.metric-table{overflow-x:auto}table{min-width:520px}th,td{padding:13px 12px}.nav-inner{height:61px}}
+
+/* IRR WORKFLOW ANIMATION PATCH */
+.workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:center}
+.workflow-step{position:relative;padding:22px 16px;border:1px solid rgba(52,211,153,.2);border-radius:16px;background:rgba(16,185,129,.045);text-align:center;overflow:visible}
+.workflow-step strong{display:block;font-size:14px;line-height:1.45}
+.workflow-step span{display:block;font:11px "JetBrains Mono",monospace;color:var(--mint);letter-spacing:.06em;margin-top:8px}
+.workflow-step:not(:last-child):after{content:"→";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--green);font-size:24px;z-index:2;animation:irrArrowPulseX 1.2s ease-in-out infinite}
+@keyframes irrArrowPulseX{0%{transform:translateY(-50%) translateX(0);opacity:.35}50%{transform:translateY(-50%) translateX(6px);opacity:1}100%{transform:translateY(-50%) translateX(0);opacity:.35}}
+@keyframes irrArrowPulseY{0%{transform:translateX(-50%) translateY(0);opacity:.35}50%{transform:translateX(-50%) translateY(6px);opacity:1}100%{transform:translateX(-50%) translateY(0);opacity:.35}}
+@media(max-width:980px){.workflow{grid-template-columns:1fr;gap:14px}.workflow-step:not(:last-child):after{content:"↓";right:auto;left:50%;top:auto;bottom:-18px;transform:translateX(-50%);animation:irrArrowPulseY 1.2s ease-in-out infinite}}
+/* END CUSTOM PORTFOLIO PATCH */
+
+
+.brand{color:#a7f3d0!important;letter-spacing:-.03em}
+.brand .brand-cursor{color:#a7f3d0!important;animation:mahadiCursorBlink 1s steps(2,start) infinite}
+@keyframes mahadiCursorBlink{to{visibility:hidden}}
+</style>
+  <link rel="stylesheet" href="./assets/portfolio-brand.css">
+<link rel="stylesheet" href="./assets/portfolio-background.css">
+<script defer src="./assets/portfolio-reveal.js"></script>
+</head>
+<body class="portfolio-animated">
+<div class="portfolio-background" aria-hidden="true"></div>
+<nav><div class="wrap nav-inner"><a class="portfolio-brand" href="./index.html">&lt;mahadi<span class="brand-cursor">_</span>&gt;</a><a class="back" href="./index.html">← Back to portfolio</a></div></nav>
+<main class="wrap">
+
+  <section class="event" aria-label="Techno Connect 2026 project showcase">
+    <img src="./assets/irr-techno-connect-banner.jpg" alt="Mohamad Mahadi presenting the Intelligent Restaurant Review project at Techno Connect 2026">
+    <div class="event-content">
+      <span class="event-label">TECHNO CONNECT 2026 · OPEN-BOOTH SHOWCASE</span>
+      <h1>Presenting our work beyond the classroom, <span class="gradient">to an industry audience.</span></h1>
+      <p>At Techno Connect 2026, my group presented Intelligent Restaurant Review through an open-booth showcase. We introduced the problem the website addresses, demonstrated its customer review and restaurant-owner features, and explained how sentiment analysis and AI-generated insights can help make customer feedback easier to understand. Our project was also presented to representatives from a real industry company. This gave us the opportunity to discuss the practical relevance of the system with an audience beyond the academic setting, while explaining the technical work behind the platform in a clear and professional way.</p>
+      <div class="event-tags"><span>TEAM PROJECT PRESENTATION</span><span>OPEN-BOOTH DEMONSTRATION</span><span>INDUSTRY ENGAGEMENT</span></div>
+    </div>
+  </section>
+
+  <section class="project-intro">
+    <span class="kicker">CAPSTONE PROJECT · WEB DEVELOPMENT & AI</span>
+    <h2>Intelligent Restaurant <span class="gradient">Review</span></h2>
+    <p>Intelligent Restaurant Review (IRR) is a web-based platform designed to make restaurant feedback more useful for both customers and restaurant owners. Customers can explore reviews and sentiment labels, while owners can monitor ratings, manage menu items and understand what diners are saying about food, service, price and cleanliness. The system also integrates NLP sentiment classification and Groq AI to turn review data into summaries and recommendations.</p>
+    <div class="tags">
+      <span class="tag">WEB-BASED PLATFORM</span><span class="tag">PYTHON + FLASK</span><span class="tag">MYSQL / SQL</span><span class="tag">NLP</span><span class="tag">GROQ AI</span><span class="tag">POSTMAN</span><span class="tag">XAMPP</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><div class="section-index">01 / PROJECT OVERVIEW</div><h2>Why we developed IRR</h2></div>
+      <p>Restaurant reviews contain more than a star rating. They include detailed comments about different parts of the dining experience, but those comments can be difficult to interpret when there are many of them.</p>
+    </div>
+    <div class="overview-grid">
+      <article class="panel">
+        <h3>Turning customer comments into organised feedback</h3>
+        <p>IRR brings restaurant information, customer reviews and review analysis together in one website. Instead of relying only on an average rating, users can explore written feedback and see whether comments are positive or negative. The platform also groups feedback into aspects such as food, service, price and cleanliness. For restaurant owners, this makes it easier to identify recurring strengths and issues that may need attention.</p>
+        <div class="facts">
+          <div class="fact"><b>PLATFORM</b><span>Web-based system</span></div>
+          <div class="fact"><b>MAIN USERS</b><span>Customers & restaurant owners</span></div>
+          <div class="fact"><b>AI COMPONENT</b><span>NLP sentiment analysis & Groq AI</span></div>
+          <div class="fact"><b>MY CONTRIBUTION</b><span>Full-stack development & AI integration</span></div>
+        </div>
+      </article>
+      <aside class="panel">
+        <h3>What the system helps users do</h3>
+        <p><b style="color:#e8eef4">Customers</b><br>Read restaurant reviews, compare ratings and filter feedback by positive or negative sentiment.</p>
+        <p style="margin-top:17px"><b style="color:#e8eef4">Restaurant owners</b><br>Manage menu items, monitor review ratings and understand the feedback diners leave about different aspects of the restaurant.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><div class="section-index">02 / CORE FEATURES</div><h2>What users can do with the website</h2></div>
+      <p>The platform combines customer-facing review functions with tools that help restaurant owners monitor feedback and manage their restaurant information.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature"><span class="num">01 · CUSTOMER</span><h3>Browse restaurant reviews</h3><p>Customers can view restaurant ratings and written reviews. Sentiment labels help distinguish positive and negative comments, while review filters make it easier to focus on a particular type of feedback.</p></article>
+      <article class="feature"><span class="num">02 · NLP</span><h3>Classify review sentiment</h3><p>The sentiment model analyses review text and classifies it as positive or negative. This provides a consistent way to organise customer opinions and supports the sentiment information shown across the website.</p></article>
+      <article class="feature"><span class="num">03 · ASPECT ANALYSIS</span><h3>Understand what diners mention</h3><p>Feedback is organised into aspects such as food, service, price and cleanliness. The owner dashboard displays aspect ratings and positive or negative mention counts to show which parts of the dining experience receive attention.</p></article>
+      <article class="feature"><span class="num">04 · OWNER DASHBOARD</span><h3>Monitor restaurant performance</h3><p>Restaurant owners can view the average rating, total review count and distribution of star ratings. The dashboard also provides an overview of customer feedback across the available review aspects.</p></article>
+      <article class="feature"><span class="num">05 · MENU MANAGEMENT</span><h3>Maintain menu information</h3><p>Owners can add new menu items and update or remove existing entries. Each item can display its name, price, description and rating, helping keep restaurant menu information organised.</p></article>
+      <article class="feature"><span class="num">06 · PREMIUM ACCESS</span><h3>Unlock advanced AI analytics</h3><p>Selected AI-powered tools are provided through a paid subscription. Users without the required subscription see these sections locked, while eligible subscribers can access the generated summaries, word cloud and recommendations.</p></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><div class="section-index">03 / PREMIUM SUBSCRIPTION</div><h2>More insight through paid AI features</h2></div>
+      <p>The website separates its standard review and dashboard functions from selected premium analytics. The screenshots show how these features appear before and after subscription access is unlocked.</p>
+    </div>
+    <div class="subscription">
+      <div class="subscription-top">
+        <div><span class="kicker">SUBSCRIBER-ONLY ANALYTICS</span><h3>Three premium features, each with a clear purpose</h3><p>Users can browse the standard restaurant information and review features, while the AI Summary, Sentiment Word Cloud and AI Recommendations require a paid subscription. This subscription model provides access to deeper analysis generated from the available customer feedback.</p></div>
+        <span class="premium-badge">PAID SUBSCRIPTION REQUIRED</span>
+      </div>
+      <div class="premium-grid">
+        <article class="premium"><div class="symbol">01</div><h4>AI Summary</h4><p>Groq AI generates a readable overview from review statistics and extracted keywords. It brings together the general tone of the feedback, recurring compliments and common complaints, so an owner can understand the overall picture without reading every comment individually.</p></article>
+        <article class="premium"><div class="symbol">02</div><h4>Sentiment Word Cloud</h4><p>The word cloud separates terms found in positive and negative reviews. Words that appear more frequently are displayed more prominently, helping owners quickly notice common themes in what customers praise or criticise.</p></article>
+        <article class="premium"><div class="symbol">03</div><h4>AI Recommendations</h4><p>Recommendations translate review patterns into suggested actions. The output groups information into next steps, issues that need attention and existing strengths, helping owners identify what could be improved and what should be maintained.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><div class="section-index">04 / WEBSITE WALKTHROUGH</div><h2>Inside the working system</h2></div>
+      <p>These are screenshots from the project. Each one highlights a different part of the website, from customer review browsing and owner management to the premium AI features.</p>
+    </div>
+    <div class="gallery">
+      <figure class="shot wide"><img src="./assets/irr-owner-dashboard.webp" alt="Restaurant owner dashboard with rating distribution and aspect-level feedback"><figcaption><span class="caption-kicker">OWNER EXPERIENCE · DASHBOARD</span><b>Restaurant performance at a glance</b><p>The owner dashboard brings several types of feedback together. It shows the restaurant's average rating and total number of reviews, the distribution of star ratings, and an aspect breakdown for food, service, price and cleanliness. Positive and negative mention counts provide more context than the overall rating alone.</p></figcaption></figure>
+      <figure class="shot"><img src="./assets/irr-customer-reviews.webp" alt="Customer review list with star ratings, review text and sentiment labels"><figcaption><span class="caption-kicker">CUSTOMER EXPERIENCE · REVIEWS</span><b>Review browsing and sentiment filters</b><p>Customers can browse written reviews with their star ratings and sentiment labels. The filter controls allow them to view all reviews or focus on positive and negative feedback, making it easier to compare different customer experiences.</p></figcaption></figure>
+      <figure class="shot"><img src="./assets/irr-owner-menu-management.webp" alt="Restaurant owner menu management interface"><figcaption><span class="caption-kicker">OWNER EXPERIENCE · MENU</span><b>Restaurant menu management</b><p>Restaurant owners can maintain their menu information from the dashboard. The interface displays menu item names, prices, descriptions and ratings, with controls to add, edit or delete an item when the restaurant's menu changes.</p></figcaption></figure>
+      <figure class="shot"><img src="./assets/irr-premium-analytics-locked.webp" alt="AI Summary premium feature shown in a locked state"><figcaption><span class="caption-kicker">SUBSCRIPTION · LOCKED FEATURE</span><b>AI Summary access control</b><p>The AI Summary area is displayed in a blurred and locked state for users who do not have premium access. The subscription prompt communicates that the generated analysis is part of the paid feature set rather than a standard dashboard function.</p></figcaption></figure>
+      <figure class="shot"><img src="./assets/irr-premium-features-locked.webp" alt="Sentiment word cloud and AI recommendations shown as locked premium features"><figcaption><span class="caption-kicker">SUBSCRIPTION · PREMIUM ANALYTICS</span><b>Word Cloud and Recommendations access</b><p>The Sentiment Word Cloud and AI Recommendations follow the same subscription approach. Their locked presentation makes it clear that users need to unlock premium analytics to view the deeper interpretation of customer reviews.</p></figcaption></figure>
+      <figure class="shot"><img src="./assets/irr-ai-summary-output.webp" alt="Groq-generated AI summary of customer restaurant reviews"><figcaption><span class="caption-kicker">PREMIUM OUTPUT · GROQ AI</span><b>AI-generated review summary</b><p>Once premium access is available, the system displays a written summary generated by Groq from review statistics and extracted keywords. In the supplied example, the summary describes the overall mix of feedback, highlights positive comments about the food and service, and points out recurring complaints that may need attention.</p></figcaption></figure>
+      <figure class="shot"><img src="./assets/irr-sentiment-word-cloud.webp" alt="Positive and negative sentiment word clouds from restaurant reviews"><figcaption><span class="caption-kicker">PREMIUM OUTPUT · NLP VISUALISATION</span><b>Positive and negative sentiment word cloud</b><p>The word cloud groups extracted terms according to their sentiment labels. Positive terms such as “sedap”, “crispy” and “fast” appear separately from negative terms such as “busuk”, “oily” and “horrible”. Larger words indicate terms that occur more frequently in the analysed reviews.</p></figcaption></figure>
+      <figure class="shot"><img src="./assets/irr-ai-recommendations.webp" alt="AI recommendations grouped into next steps, needs attention and what works"><figcaption><span class="caption-kicker">PREMIUM OUTPUT · GROQ AI</span><b>AI-generated recommendations</b><p>The recommendations organise review insights into three areas: next steps, issues that need attention and what already works. In this example, the system suggests addressing repeated comments about oily food and freshness while maintaining qualities that customers praised, such as crispiness and fast service.</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section" id="performance">
+    <div class="section-head">
+      <div><div class="section-index">05 / MODEL EVALUATION</div><h2>Measuring sentiment classification performance</h2></div>
+      <p>The model was evaluated on its ability to identify positive and negative restaurant reviews. Three metrics are reported for each class: precision, recall and F1-score.</p>
+    </div>
+    <p class="metric-intro">These measures describe different parts of classification performance. They should be read together because a model may be good at making reliable predictions for a class while still missing some of the actual reviews belonging to that class.</p>
+    <div class="metric-layout">
+      <div class="metric-explain">
+        <article class="metric-card"><b>01 · PRECISION</b><h3>When the model predicts a class, how often is it right?</h3><p>Precision measures the proportion of predictions for a class that are correct. For example, positive precision of 93.61% means that, among the reviews predicted as positive, 93.61% were correctly classified as positive.</p></article>
+        <article class="metric-card"><b>02 · RECALL</b><h3>How many of the actual reviews did the model find?</h3><p>Recall measures the proportion of actual reviews in a class that the model successfully identified. A negative recall of 86.26% means that the model correctly identified 86.26% of the reviews that were actually negative.</p></article>
+        <article class="metric-card"><b>03 · F1-SCORE</b><h3>One score that balances precision and recall</h3><p>F1-score is the harmonic mean of precision and recall. It provides a single measure that considers both reliable predictions and the ability to find actual examples. A higher F1-score indicates a stronger balance between the two.</p></article>
+      </div>
+      <div class="metric-table">
+        <div class="table-title">Sentiment model evaluation results</div>
+        <table aria-label="Sentiment classification precision recall and F1 results">
+          <thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1-score</th></tr></thead>
+          <tbody>
+            <tr><td>Positive</td><td>93.61%</td><td>88.27%</td><td><strong>90.86%</strong></td></tr>
+            <tr><td>Negative</td><td>76.33%</td><td>86.26%</td><td><strong>80.99%</strong></td></tr>
+            <tr><td><strong>Weighted average</strong></td><td><strong>88.35%</strong></td><td><strong>87.67%</strong></td><td><strong>87.86%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="score-note"><b>How to interpret the result:</b> The weighted F1-score of <b>87.86%</b> summarises the balance between precision and recall across both sentiment classes, taking the number of examples in each class into account. The positive class achieved an F1-score of 90.86%, compared with 80.99% for the negative class. This indicates stronger classification performance for positive reviews in the reported evaluation. These values describe the sentiment model, not the overall accuracy of the complete website.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><div class="section-index">06 / TECHNOLOGY STACK</div><h2>Tools and technologies used</h2></div>
+      <p>The project was built as a website. The following technologies supported the backend, database, review processing, AI integration and testing workflow.</p>
+    </div>
+    <div class="tech-grid">
+      <article class="tech-card"><h3>Python & Flask</h3><p>Python was used for backend development, while Flask provided the web framework for handling application routes and server-side logic.</p><div class="tech-list"><span>Python</span><span>Flask</span></div></article>
+      <article class="tech-card"><h3>MySQL & SQL</h3><p>The relational database stores the system's structured information, including users, restaurants, menu items, reviews and sentiment-related records.</p><div class="tech-list"><span>MySQL</span><span>SQL</span></div></article>
+      <article class="tech-card"><h3>XAMPP & phpMyAdmin</h3><p>XAMPP provided the local development environment for running Apache and MySQL. phpMyAdmin was used to view and manage the database and its tables.</p><div class="tech-list"><span>XAMPP</span><span>Apache</span><span>phpMyAdmin</span></div></article>
+      <article class="tech-card"><h3>Natural Language Processing</h3><p>NLP techniques support the processing of customer review text, including positive and negative sentiment classification and the extraction of terms used in feedback.</p><div class="tech-list"><span>NLP</span><span>Sentiment Analysis</span></div></article>
+      <article class="tech-card"><h3>Groq AI</h3><p>Groq AI is integrated to generate readable summaries and recommendations based on review statistics and extracted feedback information.</p><div class="tech-list"><span>Groq AI</span></div></article>
+      <article class="tech-card"><h3>Postman</h3><p>Postman was used to send API requests and test backend endpoints during development and integration.</p><div class="tech-list"><span>Postman</span><span>API Testing</span></div></article>
+    </div>
+    <div class="gallery" style="margin-top:18px">
+      <figure class="shot"><img src="./assets/irr-xampp-control-panel.webp" alt="XAMPP Control Panel showing Apache and MySQL services running"><figcaption><span class="caption-kicker">LOCAL DEVELOPMENT ENVIRONMENT</span><b>XAMPP Control Panel</b><p>The screenshot shows Apache and MySQL running locally. This setup allowed the website and its database to be developed and tested in a local environment.</p></figcaption></figure>
+      <figure class="shot"><img src="./assets/irr-database-phpmyadmin.webp" alt="phpMyAdmin showing my_restaurant_clean database tables"><figcaption><span class="caption-kicker">DATABASE MANAGEMENT</span><b>MySQL database in phpMyAdmin</b><p>The <span class="mono">my_restaurant_clean</span> database contains tables for app settings, Groq logs, menu items, restaurants, reviews, review aspects, sentiment prediction logs and users. This structure supports the website's main data and analysis functions.</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><div class="section-index">07 / SYSTEM WORKFLOW</div><h2>How the components connect</h2></div>
+      <p>At a high level, users interact with the website, the backend processes requests, and the database and AI components provide the information needed for review analysis.</p>
+    </div>
+    <div class="workflow">
+      <div class="workflow-step"><strong>Website Interface</strong><span>CUSTOMER & OWNER</span></div>
+      <div class="workflow-step"><strong>Python + Flask</strong><span>BACKEND LOGIC</span></div>
+      <div class="workflow-step"><strong>NLP + Groq AI</strong><span>REVIEW INSIGHTS</span></div>
+      <div class="workflow-step"><strong>MySQL / SQL</strong><span>DATA STORAGE</span></div>
+    </div>
+    <div class="score-note" style="margin-top:15px">This diagram is a simplified view of the system's main components. XAMPP supports the local Apache and MySQL environment, phpMyAdmin helps manage the database, and Postman supports API testing.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><div class="section-index">08 / MY CONTRIBUTION</div><h2>Full-stack development & AI integration</h2></div>
+      <p>My work focused on connecting the website's main user functions with its backend, database and AI-powered review analysis features.</p>
+    </div>
+    <div class="contribution-grid">
+      <article class="contribution"><span class="label">WEB & BACKEND DEVELOPMENT</span><h3>Building the website experience</h3><p>I contributed to the development of the web-based platform and its Python and Flask backend. This included supporting the customer review experience and restaurant-owner functions, such as viewing dashboard information and managing menu items. I also worked with the backend services that connect the website interface to the stored restaurant and review data.</p></article>
+      <article class="contribution"><span class="label">DATABASE & AI INTEGRATION</span><h3>Connecting data with intelligent features</h3><p>I contributed to the integration of MySQL data handling with the NLP and Groq AI components. This included the positive and negative sentiment-classification workflow, as well as the premium AI Summary, Sentiment Word Cloud and AI Recommendations features that help transform customer feedback into more understandable information.</p></article>
+    </div>
+  </section>
+
+  <p class="mono" style="font-size:10px;color:#718091;margin-top:62px">INTELLIGENT RESTAURANT REVIEW · TECHNO CONNECT 2026 · WEB DEVELOPMENT & AI INTEGRATION</p>
+</main>
+<footer class="wrap"><span>© 2027 MOHAMAD MAHADI SHAABAN BIN ZAHIRUDDIN</span><span>INTELLIGENT RESTAURANT REVIEW · PROJECT PORTFOLIO</span></footer>
+</body>
+</html>
