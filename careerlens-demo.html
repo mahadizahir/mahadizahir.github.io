@@ -1,128 +1,14 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CareerLens AI · Interactive demo</title>
-<style>
-*{box-sizing:border-box}
-body{margin:auto;width:min(1100px,92%);background:radial-gradient(ellipse at top right,#122d46,transparent 65%),#0d1117;color:#edf5ff;font:15px/1.55 system-ui}
-header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header{padding:24px 0;border-bottom:1px solid #273548}
-strong{font-size:20px}span,a,summary{color:#71e4bf}
-a{text-decoration:none}a:hover{text-decoration:underline}
-h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.05em;margin:32px 0 0}
-p,small,label{color:#afbed2;margin:6px 0 16px}
-main{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:start;margin:28px 0 64px}
-aside,article{padding:22px;background:#141e2a;border:1px solid #29394b;border-radius:16px}
-h2,h3{margin:0;font-size:19px;letter-spacing:-.02em}
-label{display:block;font-size:14px}
-button,select,input{font:inherit;color:inherit;border:1px solid #384b62;background:#0d1621;border-radius:9px;padding:10px 12px;max-width:100%}
-button,select,summary{cursor:pointer}
-select,input{width:100%;margin-top:6px}
-button{font-size:14px;padding:7px 12px}
-button:hover,select:hover{border-color:#71e4bf}
-button[aria-pressed=true]{background:#113834;color:#83f5d1;border-color:#318e79}
-#skills{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 20px}
-article{margin-top:14px}
-article p{font-size:14px}
-.score{flex:none;display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:radial-gradient(circle,#141e2a 58%,transparent 60%),conic-gradient(#71e4bf var(--score),#2a394e 0);font-weight:bold}
-summary{font-size:14px}
-details{margin:14px 0}
-article select{width:auto;margin:0;font-size:14px;padding:7px}
-#tabs{display:flex;gap:8px;margin-bottom:14px}
-#tabs input{margin:0;min-width:0}
-#tabs button{white-space:nowrap}
-@media(max-width:760px){main{grid-template-columns:1fr;gap:18px}aside,article{padding:16px}header{font-size:13px}strong{font-size:17px}}
-</style>
-<header><strong><span>◎</span> CareerLens AI</strong><a href="careerlens-ai.html">View project ↗</a></header>
-<h1>Find your best <span>job match.</span></h1>
-<p>Interactive demo · Explore fictional Malaysian roles with a sample résumé. Scores show the share of required skills you have.</p>
-<main>
-<aside>
-<label>Sample résumé<select id="profile"></select></label>
-<h2>Résumé skills</h2>
-<small>Toggle a skill to see how it affects your ranking.</small>
-<div id="skills"></div>
-<button id="reset">Reset skills</button>
-<p>Saved jobs and application stages last until you reload this page.</p>
-</aside>
-<section>
-<div id="tabs"><input type="search" id="search" aria-label="Search jobs" placeholder="Role, city or skill"><button id="saved" aria-pressed="false">Saved</button></div>
-<div class="row"><h2 id="count" aria-live="polite"></h2><small>Highest match first</small></div>
-<div id="results"></div>
-</section>
-</main>
-<script>
-const jobs = [
- ['Data Analyst','Bayu Insights','Kuala Lumpur','Python,SQL,Excel,Power BI','Build sales dashboards and investigate changes in customer demand.'],
- ['Frontend Developer','Rimba Digital','Penang','React,JavaScript,CSS,Git','Create accessible booking forms and reusable components for a travel platform.'],
- ['Machine Learning Engineer','Awan Labs','Cyberjaya','Python,SQL,TensorFlow,Docker,Git','Train demand forecasting models and package them for deployment.'],
- ['Backend Developer','Selat Systems','Johor Bahru','Python,SQL,Docker,Git','Build and test inventory APIs for warehouse teams.'],
- ['Business Intelligence Intern','Meranti Retail','Penang','SQL,Excel,Power BI','Compare weekly store performance and present findings to regional managers.'],
- ['Full Stack Developer','Kota Works','Kuala Lumpur','React,JavaScript,SQL,Git,Docker','Build a maintenance portal for property managers.']
-].map(([title,company,city,list,description],id)=>({id,title,company,city,skills:list.split(','),description}))
-const profiles = {
- 'Aina · Data science':['Python','SQL','Excel','TensorFlow'],
- 'Wei · Web development':['React','JavaScript','CSS','Git'],
- 'Ravi · Software engineering':['Python','SQL','Docker','Git']
-}
-const el = id => document.getElementById(id)
-const stages = ['Saved','Applied','Interview','Offer','Rejected']
-const savedJobs = new Map()
-let selected, onlySaved=false
-for(const name of Object.keys(profiles)) el('profile').add(new Option(name,name))
-function resetSkills(){
- selected=new Set(profiles[el('profile').value])
- el('skills').replaceChildren()
- for(const skill of new Set(jobs.flatMap(job=>job.skills))){
-   const button=document.createElement('button')
-   button.textContent=skill
-   button.ariaPressed=String(selected.has(skill))
-   button.onclick=()=>{
-     if(selected.has(skill)) selected.delete(skill)
-     else selected.add(skill)
-     button.ariaPressed=String(selected.has(skill))
-     render()
-   }
-   el('skills').append(button)
- }
- render()
-}
-function render(){
- const query=el('search').value.trim().toLowerCase()
- const matches=jobs.filter(j=>(!onlySaved||savedJobs.has(j.id)) &&
-   [j.title,j.company,j.city,...j.skills].join(' ').toLowerCase().includes(query))
- .map(j=>{
-   const found=j.skills.filter(s=>selected.has(s))
-   return {...j,found,missing:j.skills.filter(s=>!selected.has(s)),score:Math.round(100*found.length/j.skills.length)}
- }).sort((a,b)=>b.score-a.score)
- el('saved').textContent='Saved ('+savedJobs.size+')'
- el('saved').ariaPressed=String(onlySaved)
- el('count').textContent=matches.length+(matches.length===1?' role':' roles')
- el('results').innerHTML=matches.map(j=>{
-   const saved=savedJobs.has(j.id)
-   return `<article>
-    <div class="row"><div><h3>${j.title}</h3><small>${j.company} · ${j.city}</small></div>
-    <div class="score" style="--score:${j.score}%">${j.score}%</div></div>
-    <p>${j.description}</p>
-    <details><summary>Why this match? · ${j.found.length} of ${j.skills.length} skills</summary>
-    <p><span>Matched</span> · ${j.found.join(', ')||'None yet'}<br>To learn · ${j.missing.join(', ')||'All skills covered'}</p></details>
-    <div class="row"><button data-id="${j.id}" aria-pressed="${saved}">${saved?'Remove from saved':'+ Save job'}</button>
-    ${saved?`<select aria-label="Application stage for ${j.title}" data-id="${j.id}">${stages.map(s=>`<option ${s===savedJobs.get(j.id)?'selected':''}>${s}</option>`).join('')}</select>`:''}</div>
-   </article>`
- }).join('') || (query?'No matching roles. Try another search.':'Select Saved again to browse all roles and save a job.')
-}
-el('results').onclick=({target})=>{
- if(target.tagName!=='BUTTON') return
- const id=Number(target.dataset.id)
- if(savedJobs.has(id)) savedJobs.delete(id)
- else savedJobs.set(id,stages[0])
- render()
-}
-el('results').onchange=({target})=>savedJobs.set(Number(target.dataset.id),target.value)
-el('saved').onclick=()=>{onlySaved=!onlySaved;render()}
-el('profile').onchange=el('reset').onclick=resetSkills
-el('search').oninput=render
-resetSkills()
-</script>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./assets/careerlens/demo/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareerLens AI | Interactive Demo</title>
+    <script type="module" crossorigin src="./assets/careerlens/demo/index-2ibbcVBz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/careerlens/demo/index-BZ3AzIh9.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>
